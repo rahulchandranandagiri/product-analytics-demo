@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Analytics Demo</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f9fc;
+      color: #222;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .cta {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .secondary {
+      background: #10b981;
+      color: white;
+    }
+
+    #msg {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Product Analytics Demo</h1>
+      <p>Tracking CTA clicks using Amplitude</p>
+
+      <div class="cta">
+        <button id="signup" class="primary">Sign Up</button>
+        <button id="demo" class="secondary">Request Demo</button>
+      </div>
+
+      <div id="msg"></div>
+    </div>
+  </div>
+
+  <!-- AMPLITUDE SDK -->
+  <script type="module">
+    import * as amplitude from 'https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2/+esm';
+
+    // ✅ YOUR API KEY ALREADY ADDED
+    amplitude.init('54319c2aa8be841004d6c005404170f4');
+
+    // Set random user
+    const userId = 'user-' + Math.floor(Math.random() * 100000);
+    amplitude.setUserId(userId);
+
+    // Track page view
+    amplitude.track('page_viewed', {
+      page: 'landing_page'
+    });
+
+    const msg = document.getElementById('msg');
+
+    // SIGN UP CLICK
+    document.getElementById('signup').addEventListener('click', () => {
+      amplitude.track('sign_up_clicked', {
+        button: 'Sign Up'
+      });
+
+      msg.innerText = 'Sign Up clicked!';
+    });
+
+    // REQUEST DEMO CLICK
+    document.getElementById('demo').addEventListener('click', () => {
+      amplitude.track('request_demo_clicked', {
+        button: 'Request Demo'
+      });
+
+      msg.innerText = 'Request Demo clicked!';
+    });
+  </script>
+
+</body>
+</html>
